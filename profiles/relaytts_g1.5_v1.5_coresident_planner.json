@@ -1,0 +1,46 @@
+{
+  "hardware": "NVIDIA GPU",
+  "generator_model": "${RELAYTTS_MODEL_ROOT}/Qwen2.5-Math-1.5B-Instruct",
+  "verifier_model": "${RELAYTTS_MODEL_ROOT}/Skywork-o1-Open-PRM-Qwen-2.5-1.5B",
+  "generator_profiles": [
+    "generator_capacity_n256_c512_s128_root.json",
+    "generator_capacity_n256_c512_s128_parent64.json",
+    "generator_capacity_n256_c768_s128_parent64.json",
+    "generator_capacity_n256_c1024_s128_parent64.json",
+    "generator_capacity_n256_c1536_s128_parent64.json",
+    "generator_capacity_n256_c2048_s128_parent64.json",
+    "generator_capacity_n256_c1536_s1024_parent64.json",
+    "generator_capacity_n512_c512_s1024_root.json",
+    "generator_capacity_n512_c1536_s1024_parent128.json"
+  ],
+  "memory": {
+    "gpu_bytes": 25757220864,
+    "generator_weight_bytes": 3092116480,
+    "verifier_fixed_bytes": 471859200,
+    "verifier_kv_bytes": 0,
+    "runtime_bytes": 1610612736,
+    "guard_bytes": 1073741824,
+    "staging_bytes": 872448000
+  },
+  "verifier": {
+    "num_layers": 28,
+    "weight_bytes_per_layer": 93595648,
+    "h2d_us_per_layer": 3975,
+    "fixed_us_per_pack": 0,
+    "token_tiers": {
+      "8192": {
+        "compute_us_per_layer": 5800,
+        "overlapped_us_per_layer": 6080,
+        "activation_bytes": 536870912
+      }
+    }
+  },
+  "max_exposed_h2d_ratio": 0.1,
+  "schema_version": 2,
+  "planner_mode": "capacity_profile",
+  "owner_combination": "g1.5_v1.5",
+  "backend": "v0",
+  "vllm_version": "0.9.2",
+  "measurement_source": "offline_calibration",
+  "allow_conservative_shape_fallback": false
+}

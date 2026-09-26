@@ -1,0 +1,42 @@
+name: matrix_g1.5_v7_relaytts
+output_dir: ../../results
+dataset:
+  name: ${RELAYTTS_WORKLOAD_ROOT}/aime_2026.parquet
+  split: train
+  limit: 4
+enable_spec_diff: true
+offload_enabled: false
+enable_prefix_aware_scheduling: true
+generator_model:
+  model: ${RELAYTTS_MODEL_ROOT}/Qwen2.5-Math-1.5B-Instruct
+  max_model_len: 4096
+  max_num_batched_tokens: 4096
+  max_num_seqs: 512
+  gpu_memory_utilization: 0.28
+  relaytts_step_token_tiers: [128, 128, 128, 128, 128, 128, 128, 128]
+  tensor_parallel_size: 1
+  enable_prefix_caching: true
+  seed: 42
+  enforce_eager: true
+verifier_model:
+  model: ${RELAYTTS_MODEL_ROOT}/math-shepherd-mistral-7b-prm
+  relaytts_mode: relay
+  relaytts_executor: parent_kv
+  relaytts_profile_owner: g1.5_v7
+  resident_prefix_layers: 0
+  relaytts_planner_profile: ${RELAYTTS_REPO_ROOT}/profiles/relaytts_g1.5_v7_sensitivity.json
+  relaytts_planner_pack_token_tiers: [8192, 16384, 32768, 40960]
+  max_model_len: 4096
+  max_num_batched_tokens: 8192
+  gpu_memory_utilization: 0.20
+  tensor_parallel_size: 1
+  enable_prefix_caching: false
+  seed: 42
+  enforce_eager: true
+search_config:
+  approach: beam_search
+  beam_width: 4
+  n: 512
+  num_iterations: 8
+  max_tokens: 128
+  temperature: 0.8

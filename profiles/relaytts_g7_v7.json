@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "planner_mode": "fixed_v0",
+  "owner_combination": "g7_v7",
+  "backend": "v0",
+  "vllm_version": "0.9.2",
+  "measurement_source": "offline_calibration",
+  "measurement_scope": "V0 fixed generator KV and online verifier residency calibration",
+  "generator_profiles": [],
+  "verifier_model": "${RELAYTTS_MODEL_ROOT}/math-shepherd-mistral-7b-prm",
+  "generator_model": "${RELAYTTS_MODEL_ROOT}/Qwen2.5-Math-7B-Instruct",
+  "hardware": "NVIDIA GPU",
+  "prefix_caching": true,
+  "max_exposed_h2d_ratio": 0.10,
+  "memory": {
+    "gpu_bytes": 25757220864,
+    "generator_weight_bytes": 15292150784,
+    "verifier_fixed_bytes": 271849984,
+    "verifier_kv_bytes": 0,
+    "runtime_bytes": 1610612736,
+    "guard_bytes": 1073741824,
+    "staging_bytes": 872448000
+  },
+  "verifier": {
+    "num_layers": 32,
+    "weight_bytes_per_layer": 436224000,
+    "h2d_us_per_layer": 17900,
+    "fixed_us_per_pack": 1000,
+    "token_tiers": {
+      "4096": {
+        "compute_us_per_layer": 13073,
+        "overlapped_us_per_layer": 17897,
+        "activation_bytes": 903073024
+      },
+      "8192": {
+        "compute_us_per_layer": 16584,
+        "overlapped_us_per_layer": 21724,
+        "activation_bytes": 1216348160
+      },
+      "16384": {
+        "compute_us_per_layer": 47877,
+        "overlapped_us_per_layer": 47930,
+        "activation_bytes": 1842898432
+      },
+      "32768": {
+        "compute_us_per_layer": 94639,
+        "overlapped_us_per_layer": 95772,
+        "activation_bytes": 3095998976
+      },
+      "40960": {
+        "compute_us_per_layer": 119317,
+        "overlapped_us_per_layer": 119352,
+        "activation_bytes": 3722549248
+      }
+    }
+  }
+}

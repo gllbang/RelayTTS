@@ -1,0 +1,49 @@
+{
+  "hardware": "NVIDIA GPU",
+  "model": "${RELAYTTS_MODEL_ROOT}/Qwen2.5-Math-1.5B-Instruct",
+  "num_sequences": 512,
+  "context_tokens": 1536,
+  "step_tokens": 1024,
+  "parent_groups": 128,
+  "max_num_seqs": 512,
+  "max_num_batched_tokens": 4096,
+  "source_trace_sha256": "939e940330e2c5b22ceb72d67f58ea9e37da44709eb0762875ead9e229806187",
+  "points": [
+    {
+      "limit_bytes": 2479634923,
+      "latency_us": 107813581,
+      "observed_waves": 14,
+      "resumptions": 1543,
+      "recomputed_tokens": 287858,
+      "execution_steps": 6730,
+      "max_resident_prefix_layers": 24
+    },
+    {
+      "limit_bytes": 9126805504,
+      "latency_us": 38763189,
+      "observed_waves": 1,
+      "resumptions": 0,
+      "recomputed_tokens": 0,
+      "execution_steps": 1025,
+      "max_resident_prefix_layers": 15
+    },
+    {
+      "limit_bytes": 10737418240,
+      "latency_us": 41052619,
+      "observed_waves": 1,
+      "resumptions": 0,
+      "recomputed_tokens": 0,
+      "execution_steps": 1025,
+      "max_resident_prefix_layers": 10
+    }
+  ],
+  "schema_version": 2,
+  "owner_combination": "generator_only_qwen1.5b",
+  "compatible_combinations": [
+    "g1.5_v1.5",
+    "g1.5_v7"
+  ],
+  "backend": "v0",
+  "vllm_version": "0.9.2",
+  "measurement_source": "offline_calibration"
+}
