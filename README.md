@@ -4,7 +4,7 @@ RelayTTS implements selection-aware KV-cache residency for test-time search with
 
 ## Paper
 
-[OpenReview](https://openreview.net/forum?id=FJ5FCggkhG)
+[OpenReview](https://openreview.net/forum?id=ZO2H1Fd3l7)
 
 ## Setup
 
