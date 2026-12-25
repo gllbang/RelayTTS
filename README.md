@@ -2,6 +2,10 @@
 
 RelayTTS implements selection-aware KV-cache residency for test-time search with generator and verifier language models.
 
+## Paper
+
+[OpenReview](https://openreview.net/forum?id=FJ5FCggkhG)
+
 ## Setup
 
 ```bash
