@@ -2,14 +2,6 @@
 
 RelayTTS implements selection-aware KV-cache residency for test-time search with generator and verifier language models.
 
-## Relation to FastTTS
-
-RelayTTS extends a FastTTS-compatible test-time search baseline. The related paper and artifact are [*FastTTS: Accelerating Test-Time Scaling for Edge LLM Reasoning*](https://doi.org/10.5281/zenodo.17943373) by Mark Cheney. Adapted source files retain their original attribution and license notices. See [NOTICE.md](NOTICE.md) for the license boundaries.
-
-## License
-
-Original code in this repository is licensed under MIT. Files with their own license or copyright notices retain those terms.
-
 ## Setup
 
 ```bash
